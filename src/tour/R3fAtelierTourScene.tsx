@@ -227,7 +227,7 @@ const TourSceneContent: React.FC<TourSceneContentProps> = React.memo(
 
       const loader = new THREE.TextureLoader();
       loader.load(
-        `/panoramas/${room.id}.jpg`,
+        `${import.meta.env.BASE_URL}panoramas/${room.id}.jpg`,
         (loadedTex) => applyTexture(loadedTex),
         undefined,
         () => {
