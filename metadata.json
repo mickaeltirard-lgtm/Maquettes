@@ -1,0 +1,6 @@
+{
+  "name": "Sillage — Bespoke Perfumery Atelier",
+  "description": "A bespoke 3D perfumery workbench, bottle configurator, and Parisian atelier tour.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

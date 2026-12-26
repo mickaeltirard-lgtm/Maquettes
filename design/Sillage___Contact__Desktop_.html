@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sillage — Contact &amp; Private Appointments (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="192eaa265d3ccdcb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8402A',
+        'on-primary': '#FFFFFF',
+        'celadon': '#CBD9CD',
+        'on-celadon': '#121E17',
+        'graphite': '#262522',
+        'graphite-elevated': '#31302B',
+        'on-graphite': '#F3EFE6',
+        'graphite-muted': '#AEABA3',
+        'surface': '#F3EFE6',
+        'surface-container-low': '#EAE5DA',
+        'surface-container': '#E2DCD0',
+        'on-surface': '#1C1B18',
+        'on-surface-variant': '#484740',
+        'outline': '#605E58',
+        'outline-variant': '#CAC6BE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Upright"', 'sans-serif'],
+        'headline': ['"Cormorant Upright"', 'sans-serif'],
+        'title': ['"Cormorant Upright"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Top Navigation Bar (Shell Parity) -->
+  <header class="border-b border-outline-variant bg-surface">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../sillage-home-desktop/SillageHomeDesktop.html" class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-on-surface uppercase">Sillage</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Paris · Est. 1928</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="../sillage-home-desktop/SillageHomeDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-gutter-xs">Home</a>
+        <a href="../sillage-experience-desktop/SillageExperienceDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-gutter-xs">Experience</a>
+        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-primary border-b border-primary pb-gutter-xs">Contact</a>
+      </nav>
+
+      <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Reduce motion</span>
+        <button id="reduce-motion-btn" type="button" role="switch" aria-checked="false" aria-label="Reduce motion" class="relative inline-flex items-center w-9 h-5 bg-surface-container border border-outline rounded-full">
+          <span class="inline-block w-3.5 h-3.5 translate-x-0.5 bg-on-surface rounded-full"></span>
+        </button>
+      </label>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-gutter-lg py-section">
+    <div class="grid grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Column: Coordinates & Demonstration Notice (5 cols) -->
+      <div class="col-span-5 flex flex-col gap-gutter-xl pr-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">05 / Private Appointments</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+            Visit or Write to the Atelier
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            Private consultations, bespoke flacon commissions, and archival formulation requests are received by appointment.
+          </p>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant border-t border-b border-outline-variant">
+          <div class="py-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Address</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">14 Rue des Archives, 75004 Paris, France</span>
+          </div>
+          <div class="py-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Hours</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Tuesday – Saturday, 10:30 – 19:00</span>
+          </div>
+          <div class="py-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Direct Line &amp; Ledger</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">+33 1 42 78 00 19 · atelier@sillage-parfums.example</span>
+          </div>
+        </div>
+
+        <!-- Demonstration Notice -->
+        <div class="bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Demonstration Notice</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Sillage is a fictional perfumery showcase. Form submissions are validated locally for demonstration purposes; no personal data is transmitted.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Sober Contact Form (6 cols, offset) -->
+      <div class="col-span-6 col-start-7 bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Inquiry Form</span>
+          <button id="preview-error-btn" type="button" class="font-mono text-mono-sm uppercase text-primary underline">
+            Preview form error
+          </button>
+        </div>
+
+        <form id="contact-form" novalidate class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="contact-name" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Full Name</label>
+            <input id="contact-name" type="text" placeholder="Camille Laurent" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <span id="err-name" class="hidden font-mono text-mono-sm text-error">Please enter your full name.</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="contact-email" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Email Address</label>
+            <input id="contact-email" type="email" placeholder="camille@domain.example" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <span id="err-email" class="hidden font-mono text-mono-sm text-error">Enter a valid email address (e.g. name@domain.com).</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="contact-subject" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Subject</label>
+            <select id="contact-subject" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option>Private Atelier Fitting</option>
+              <option>Bespoke Flacon Commission</option>
+              <option>Archival Formulation Inquiry</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="contact-msg" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Message</label>
+            <textarea id="contact-msg" rows="4" placeholder="Preferred dates, fragrance interest, or bespoke engraving notes..." class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+            <span id="err-msg" class="hidden font-mono text-mono-sm text-error">Please include a brief note for the atelier.</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+            <span id="form-feedback" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant"></span>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-gutter-xl py-gutter-md bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Send Inquiry</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var nameIn = document.getElementById('contact-name');
+      var emailIn = document.getElementById('contact-email');
+      var msgIn = document.getElementById('contact-msg');
+      var errName = document.getElementById('err-name');
+      var errEmail = document.getElementById('err-email');
+      var errMsg = document.getElementById('err-msg');
+      var feedback = document.getElementById('form-feedback');
+
+      function validateForm() {
+        var ok = true;
+        var n = !nameIn.value.trim();
+        var e = !emailIn.value.includes('@');
+        var m = !msgIn.value.trim();
+        errName.classList.toggle('hidden', !n);
+        nameIn.classList.toggle('border-error', n);
+        errEmail.classList.toggle('hidden', !e);
+        emailIn.classList.toggle('border-error', e);
+        errMsg.classList.toggle('hidden', !m);
+        msgIn.classList.toggle('border-error', m);
+        if (n || e || m) {
+          ok = false;
+          feedback.textContent = 'Please correct highlighted fields.';
+          feedback.classList.add('text-error');
+        } else {
+          feedback.textContent = 'Simulated inquiry recorded locally.';
+          feedback.classList.remove('text-error');
+        }
+        return ok;
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        validateForm();
+      });
+
+      document.getElementById('preview-error-btn').addEventListener('click', function () {
+        nameIn.value = '';
+        emailIn.value = 'invalid-email';
+        msgIn.value = '';
+        validateForm();
+      });
+    })();
+  </script>
+
+
+</body></html>

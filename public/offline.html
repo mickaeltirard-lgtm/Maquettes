@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#262522" />
+    <title>Sillage Paris — Offline Atelier Mode</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background-color: #f3efe6;
+        color: #1c1b18;
+        font-family: Georgia, serif;
+      }
+      main {
+        max-width: 560px;
+        width: 100%;
+        background-color: #eae5da;
+        border: 1px solid #cac6be;
+        padding: 32px;
+      }
+      .eyebrow {
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #a8402a;
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        font-weight: 500;
+        margin: 0 0 16px;
+      }
+      p {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #484740;
+        margin: 0 0 24px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      a,
+      button {
+        appearance: none;
+        border: 1px solid #1c1b18;
+        padding: 12px 20px;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .primary {
+        background-color: #a8402a;
+        border-color: #a8402a;
+        color: #ffffff;
+      }
+      .secondary {
+        background-color: transparent;
+        color: #1c1b18;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Sillage · 14 Rue des Archives · Offline Fallback</p>
+      <h1>Connection Unavailable — Archival Atelier Standby</h1>
+      <p>
+        This uncached page cannot be fetched while offline. Your saved bespoke flacon
+        configurations remain safely stored locally in IndexedDB and are available whenever
+        you reopen the main atelier workbench.
+      </p>
+      <div class="actions">
+        <a href="/" class="primary">Return to Workbench</a>
+        <button type="button" class="secondary" onclick="window.location.reload()">Retry Network</button>
+      </div>
+    </main>
+  </body>
+</html>

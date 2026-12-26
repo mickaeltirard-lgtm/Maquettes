@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sillage — Experience: 3D Configurator &amp; Atelier Tour (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="192eaa265d3ccdcb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8402A',
+        'on-primary': '#FFFFFF',
+        'celadon': '#CBD9CD',
+        'on-celadon': '#121E17',
+        'graphite': '#262522',
+        'graphite-elevated': '#31302B',
+        'on-graphite': '#F3EFE6',
+        'graphite-muted': '#AEABA3',
+        'surface': '#F3EFE6',
+        'surface-container-low': '#EAE5DA',
+        'surface-container': '#E2DCD0',
+        'on-surface': '#1C1B18',
+        'on-surface-variant': '#484740',
+        'outline': '#605E58',
+        'outline-variant': '#CAC6BE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Upright"', 'sans-serif'],
+        'headline': ['"Cormorant Upright"', 'sans-serif'],
+        'title': ['"Cormorant Upright"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    html[data-reduce-motion="true"] *,
+    html[data-reduce-motion="true"] *::before,
+    html[data-reduce-motion="true"] *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Top Navigation Bar (Shell Parity) -->
+  <header class="border-b border-outline-variant bg-surface">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight text-on-surface uppercase">Sillage</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Paris · Est. 1928</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="../sillage-home-desktop/SillageHomeDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change pb-gutter-xs">Home</a>
+        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-primary border-b border-primary pb-gutter-xs">Experience</a>
+        <a href="../sillage-contact-desktop/SillageContactDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change pb-gutter-xs">Contact</a>
+      </nav>
+
+      <!-- COMPONENT: toggle-label -->
+      <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+        <span id="reduce-motion-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Reduce motion</span>
+        <button id="reduce-motion-btn" type="button" role="switch" aria-checked="false" aria-label="Reduce motion" class="relative inline-flex items-center w-9 h-5 bg-surface-container border border-outline rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span id="reduce-motion-thumb" class="inline-block w-3.5 h-3.5 translate-x-0.5 bg-on-surface rounded-full transition-transform duration-state-change ease-state-change"></span>
+        </button>
+      </label>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl">
+    <!-- Experience Mode Header -->
+    <div class="grid grid-cols-12 gap-gutter-lg items-end pb-gutter-lg mb-gutter-xl border-b border-outline-variant">
+      <div class="col-span-6 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">01 / Interactive Studio</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Experience Sillage</h1>
+      </div>
+
+      <div class="col-span-6 flex items-center justify-end gap-gutter-sm" role="tablist" aria-label="Experience mode">
+        <button type="button" role="tab" aria-selected="true" data-exp-tab="configurator" class="px-gutter-lg py-gutter-sm border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase transition-colors duration-state-change ease-state-change">
+          01 · Bottle Configurator
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-exp-tab="tour" class="px-gutter-lg py-gutter-sm border border-outline-variant bg-transparent text-on-surface font-mono text-mono-sm uppercase hover:border-on-surface transition-colors duration-state-change ease-state-change">
+          02 · Atelier Tour
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL 1: BOTTLE CONFIGURATOR -->
+    <section id="panel-configurator" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+      <!-- Left: 3D Flacon Stage (7 cols) -->
+      <div class="col-span-7 flex flex-col bg-graphite text-on-graphite border border-outline-variant rounded-xs overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm border-b border-graphite-elevated flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-celadon">3D Flacon Stage · Warm Graphite</span>
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Configurator stage state">
+            <button type="button" data-cfg-state="ready" class="px-gutter-sm py-gutter-xs font-mono text-mono-sm uppercase bg-celadon text-on-celadon rounded-xs">Ready</button>
+            <button type="button" data-cfg-state="empty" class="px-gutter-sm py-gutter-xs font-mono text-mono-sm uppercase bg-graphite-elevated text-on-graphite rounded-xs">Empty</button>
+            <button type="button" data-cfg-state="loading" class="px-gutter-sm py-gutter-xs font-mono text-mono-sm uppercase bg-graphite-elevated text-on-graphite rounded-xs">Loading</button>
+          </div>
+        </div>
+
+        <div class="relative flex-1 min-h-96 flex items-center justify-center bg-graphite">
+          <!-- Ready State -->
+          <div id="cfg-stage-ready" class="w-full h-full relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXJpdNT3fWwPVYLJNY6PQ3hIgN0Iqsi-Klp4T141s8f3l9Uh1bCgJMVPr_fyVCqWS6VGENe8UT_PbYDhzirJFi2vCDz-sLBx7mI0Kh2NE-VPOd7OKYqc5RC-XXZOOwzv-ocnj1Q7Ty24hcg0HU9BYtCsjVnxNlOk6HElNMvGiKOGRFYK-E34JNbJfzNQC3thDNVzj3rTrTHqYrMdt5s8Cm1wQjKw6GEorPXWZzarYJ-IsubMFecV6eVg3z3VIcEw" alt="Configured Sillage flacon on warm graphite workbench" class="w-full h-96 object-cover" data-stitch-original-src="24f55d3a211f9d5b===../../images/hero_flacon_graphite.jpg">
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md bg-graphite border border-graphite-elevated px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-graphite-muted">Engraving Preview</span>
+                <span id="live-engraving-preview" data-design-text-token="title-md" class="font-title text-title-md text-on-graphite">RUE DES ARCHIVES</span>
+              </div>
+              <span id="live-spec-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-celadon tabular-nums">CELADON · EBONY · VERBENA</span>
+            </div>
+          </div>
+
+          <!-- Empty Configuration State -->
+          <div id="cfg-stage-empty" class="hidden w-full h-96 flex flex-col items-center justify-center gap-gutter-md p-gutter-xl text-center">
+            <svg width="64" height="112" viewBox="0 0 72 128" fill="none" aria-hidden="true" class="text-graphite-muted">
+              <rect x="24" y="6" width="24" height="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></rect>
+              <path d="M14 44 C14 40 20 38 36 38 C52 38 58 40 58 44 L60 116 C60 119 57 122 54 122 L18 122 C15 122 12 119 12 116 Z" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></path>
+            </svg>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-graphite">No vessel selected</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-graphite-muted">Choose glass, stopper, and juice tint on the right</span>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div id="cfg-stage-loading" class="hidden w-full h-96 flex flex-col items-center justify-center gap-gutter-md p-gutter-xl">
+            <div class="w-64 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-graphite">Updating glass shader</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celadon tabular-nums">68%</span>
+              </div>
+              <div class="w-full h-1 bg-graphite-elevated overflow-hidden">
+                <div class="h-full w-2/3 bg-primary"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Options Panel (5 cols) -->
+      <aside class="col-span-5 bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- Option 1: Glass -->
+          <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">01 · Glass Vessel</span>
+            <div class="grid grid-cols-3 gap-gutter-xs" data-option-group="glass">
+              <button type="button" data-opt-val="CELADON" data-opt-price="0" aria-pressed="true" class="py-gutter-sm px-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">Celadon</button>
+              <button type="button" data-opt-val="FLINT" data-opt-price="10" aria-pressed="false" class="py-gutter-sm px-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Flint Clear</button>
+              <button type="button" data-opt-val="SMOKED" data-opt-price="25" aria-pressed="false" class="py-gutter-sm px-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Smoked</button>
+            </div>
+          </div>
+
+          <!-- Option 2: Stopper -->
+          <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">02 · Stopper Material</span>
+            <div class="grid grid-cols-3 gap-gutter-xs" data-option-group="stopper">
+              <button type="button" data-opt-val="EBONY" data-opt-price="0" aria-pressed="true" class="py-gutter-sm px-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">Ebony</button>
+              <button type="button" data-opt-val="BRASS" data-opt-price="20" aria-pressed="false" class="py-gutter-sm px-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Brass</button>
+              <button type="button" data-opt-val="GLASS" data-opt-price="15" aria-pressed="false" class="py-gutter-sm px-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Ground Glass</button>
+            </div>
+          </div>
+
+          <!-- Option 3: Juice Tint -->
+          <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">03 · Juice Tint</span>
+            <div class="grid grid-cols-3 gap-gutter-xs" data-option-group="juice">
+              <button type="button" data-opt-val="VERBENA" data-opt-price="0" aria-pressed="true" class="py-gutter-sm px-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">Pale Verbena</button>
+              <button type="button" data-opt-val="AMBER" data-opt-price="15" aria-pressed="false" class="py-gutter-sm px-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Amber Resin</button>
+              <button type="button" data-opt-val="CLEAR" data-opt-price="0" aria-pressed="false" class="py-gutter-sm px-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Clear Extrait</button>
+            </div>
+          </div>
+
+          <!-- Option 4: Engraving (max 18 chars) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <label for="engraving-input" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">04 · Label Engraving (Max 18)</label>
+              <span id="engraving-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">16 / 18</span>
+            </div>
+            <input id="engraving-input" type="text" maxlength="18" value="RUE DES ARCHIVES" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-xs font-mono text-mono-md text-on-surface uppercase focus:border-primary focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Summary + Indicative Price + Actions -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div class="flex items-baseline justify-between">
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Indicative Total (100 ml)</span>
+              <span id="cfg-status-msg" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary"></span>
+            </div>
+            <span id="cfg-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">€ 245</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button id="cfg-save-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="py-gutter-md bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Save</span>
+            </button>
+            <button id="cfg-reset-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="py-gutter-md bg-transparent text-on-surface border border-on-surface rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Reset</span>
+            </button>
+            <button id="cfg-export-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="py-gutter-md bg-transparent text-on-surface border border-outline-variant rounded-xs font-label text-label-lg uppercase tracking-wider hover:border-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Export</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PANEL 2: ATELIER TOUR -->
+    <section id="panel-tour" class="hidden flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Panoramic View with Numbered Hotspots (8 cols) -->
+        <div class="col-span-8 relative bg-graphite border border-outline-variant rounded-xs overflow-hidden min-h-96">
+          <img id="tour-room-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCZPkbQQgUndS3BZCwN70hdw_8x-R8FkEyhPBU2CCwoyJQG7c0ACllPaIzv8nWVY-8YwnuNbzlmjAnp_gStpIx351NIZvCH4sDey8DZikRPQMqr1VApDxbhjcha-ie-VyjlWQcQ84qI9KS84CGOGRousv2a8emNdaQcAVfKwLu7bjhwL-xrjb5f5JD5G6SITtNzydZ3xO-9bGYzXKJEoNN0E00WVGRkONSm_hQL7opi1fvXmh7RqbLFKiNF" alt="Sillage atelier reception room" class="w-full h-96 object-cover" data-stitch-original-src="58a7977f4660e57e===../../images/atelier_reception.jpg">
+
+          <!-- Numbered Hotspots -->
+          <button type="button" data-hotspot="1" aria-label="Hotspot 01: Travertine Ledger Desk" style="top: 38%; left: 26%;" class="absolute w-9 h-9 rounded-full bg-primary text-on-primary border-2 border-surface font-mono text-mono-sm font-semibold flex items-center justify-center">
+            01
+          </button>
+          <button type="button" data-hotspot="2" aria-label="Hotspot 02: Celadon Archive Vitrine" style="top: 52%; left: 56%;" class="absolute w-9 h-9 rounded-full bg-graphite text-on-graphite border border-celadon font-mono text-mono-sm font-semibold flex items-center justify-center hover:bg-primary hover:text-on-primary">
+            02
+          </button>
+          <button type="button" data-hotspot="3" aria-label="Hotspot 03: Formulation Drawers" style="top: 66%; left: 76%;" class="absolute w-9 h-9 rounded-full bg-graphite text-on-graphite border border-celadon font-mono text-mono-sm font-semibold flex items-center justify-center hover:bg-primary hover:text-on-primary">
+            03
+          </button>
+
+          <div class="absolute bottom-gutter-md left-gutter-md bg-graphite border border-graphite-elevated px-gutter-md py-gutter-xs">
+            <span id="tour-room-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-celadon">Room 01 · Reception</span>
+          </div>
+        </div>
+
+        <!-- Information Drawer (4 cols) -->
+        <aside class="col-span-4 bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span id="hotspot-index" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Hotspot 01 · Active</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Info Drawer</span>
+            </div>
+            <h2 id="hotspot-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Travertine Ledger Desk</h2>
+            <p id="hotspot-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Every private consultation begins here with a hand-bound formulation ledger dating back to 1928, recording batch numbers and raw harvest origins.
+            </p>
+          </div>
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">14 Rue des Archives</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface tabular-nums">3 Hotspots</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Three-Room Rail -->
+      <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant" role="tablist" aria-label="Atelier rooms">
+        <button type="button" role="tab" aria-selected="true" data-room="reception" class="p-gutter-md border border-on-surface bg-on-surface text-surface text-left flex items-center justify-between">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">01 · Reception</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-room="assembly" class="p-gutter-md border border-outline-variant bg-surface text-on-surface text-left flex items-center justify-between hover:border-on-surface">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">02 · Assembly bench</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-room="salon" class="p-gutter-md border border-outline-variant bg-surface text-on-surface text-left flex items-center justify-between hover:border-on-surface">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">03 · Fitting salon</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script data-stitch-original-script="58a7977f4660e57e===../../images/atelier_reception.jpg|||884b9dc1997f5615===../../images/atelier_workbench.jpg|||b4c56d00998a7dab===../../images/atelier_fitting_salon.jpg">
+    (function () {
+      var reduceBtn = document.getElementById('reduce-motion-btn');
+      var reduceThumb = document.getElementById('reduce-motion-thumb');
+      var reduceLabel = document.getElementById('reduce-motion-label');
+      if (reduceBtn) {
+        reduceBtn.addEventListener('click', function () {
+          var next = reduceBtn.getAttribute('aria-checked') !== 'true';
+          reduceBtn.setAttribute('aria-checked', String(next));
+          document.documentElement.dataset.reduceMotion = String(next);
+          reduceBtn.classList.toggle('bg-primary', next);
+          reduceBtn.classList.toggle('border-primary', next);
+          reduceBtn.classList.toggle('bg-surface-container', !next);
+          reduceBtn.classList.toggle('border-outline', !next);
+          reduceThumb.classList.toggle('translate-x-4', next);
+          reduceThumb.classList.toggle('bg-on-primary', next);
+          reduceThumb.classList.toggle('translate-x-0.5', !next);
+          reduceThumb.classList.toggle('bg-on-surface', !next);
+          reduceLabel.classList.toggle('text-primary', next);
+          reduceLabel.classList.toggle('text-on-surface-variant', !next);
+        });
+      }
+
+      // Experience mode tabs
+      var expTabs = document.querySelectorAll('[data-exp-tab]');
+      var panelCfg = document.getElementById('panel-configurator');
+      var panelTour = document.getElementById('panel-tour');
+      expTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-exp-tab');
+          expTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-on-surface', active);
+            t.classList.toggle('bg-on-surface', active);
+            t.classList.toggle('text-surface', active);
+            t.classList.toggle('border-outline-variant', !active);
+            t.classList.toggle('bg-transparent', !active);
+            t.classList.toggle('text-on-surface', !active);
+          });
+          panelCfg.classList.toggle('hidden', key !== 'configurator');
+          panelTour.classList.toggle('hidden', key !== 'tour');
+        });
+      });
+
+      // Configurator stage states
+      var cfgStateBtns = document.querySelectorAll('[data-cfg-state]');
+      var cfgStages = {
+        ready: document.getElementById('cfg-stage-ready'),
+        empty: document.getElementById('cfg-stage-empty'),
+        loading: document.getElementById('cfg-stage-loading')
+      };
+      function setCfgStage(key) {
+        cfgStateBtns.forEach(function (b) {
+          var active = b.getAttribute('data-cfg-state') === key;
+          b.classList.toggle('bg-celadon', active);
+          b.classList.toggle('text-on-celadon', active);
+          b.classList.toggle('bg-graphite-elevated', !active);
+          b.classList.toggle('text-on-graphite', !active);
+        });
+        Object.keys(cfgStages).forEach(function (k) {
+          if (cfgStages[k]) cfgStages[k].classList.toggle('hidden', k !== key);
+        });
+      }
+      cfgStateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { setCfgStage(btn.getAttribute('data-cfg-state')); });
+      });
+
+      // Configurator options & price
+      var state = { glass: 'CELADON', stopper: 'EBONY', juice: 'VERBENA', glassP: 0, stopperP: 0, juiceP: 0 };
+      var priceEl = document.getElementById('cfg-price');
+      var specBadge = document.getElementById('live-spec-badge');
+      var statusMsg = document.getElementById('cfg-status-msg');
+      function updateSummary() {
+        var total = 245 + state.glassP + state.stopperP + state.juiceP;
+        if (priceEl) priceEl.textContent = '€ ' + total;
+        if (specBadge) specBadge.textContent = state.glass + ' · ' + state.stopper + ' · ' + state.juice;
+      }
+      document.querySelectorAll('[data-option-group]').forEach(function (group) {
+        var groupName = group.getAttribute('data-option-group');
+        group.querySelectorAll('button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setCfgStage('ready');
+            group.querySelectorAll('button').forEach(function (b) {
+              var active = b === btn;
+              b.setAttribute('aria-pressed', String(active));
+              b.classList.toggle('border-on-surface', active);
+              b.classList.toggle('bg-on-surface', active);
+              b.classList.toggle('text-surface', active);
+              b.classList.toggle('border-outline-variant', !active);
+              b.classList.toggle('bg-surface', !active);
+              b.classList.toggle('text-on-surface', !active);
+            });
+            state[groupName] = btn.getAttribute('data-opt-val');
+            state[groupName + 'P'] = parseInt(btn.getAttribute('data-opt-price') || '0', 10);
+            updateSummary();
+          });
+        });
+      });
+
+      var engInput = document.getElementById('engraving-input');
+      var engCount = document.getElementById('engraving-count');
+      var engPreview = document.getElementById('live-engraving-preview');
+      if (engInput) {
+        engInput.addEventListener('input', function () {
+          var v = engInput.value.toUpperCase();
+          engCount.textContent = v.length + ' / 18';
+          engPreview.textContent = v || 'UNENGRAVED';
+        });
+      }
+
+      document.getElementById('cfg-save-btn').addEventListener('click', function () {
+        statusMsg.textContent = 'Saved to archival draft';
+      });
+      document.getElementById('cfg-reset-btn').addEventListener('click', function () {
+        setCfgStage('empty');
+        statusMsg.textContent = 'Configuration cleared';
+      });
+      document.getElementById('cfg-export-btn').addEventListener('click', function () {
+        statusMsg.textContent = 'Specification copied (JSON)';
+      });
+
+      // Atelier Tour rooms & hotspots
+      var rooms = {
+        reception: { img: 'https://lh3.googleusercontent.com/aida/ALJJyrCZPkbQQgUndS3BZCwN70hdw_8x-R8FkEyhPBU2CCwoyJQG7c0ACllPaIzv8nWVY-8YwnuNbzlmjAnp_gStpIx351NIZvCH4sDey8DZikRPQMqr1VApDxbhjcha-ie-VyjlWQcQ84qI9KS84CGOGRousv2a8emNdaQcAVfKwLu7bjhwL-xrjb5f5JD5G6SITtNzydZ3xO-9bGYzXKJEoNN0E00WVGRkONSm_hQL7opi1fvXmh7RqbLFKiNF', badge: 'Room 01 · Reception', title: 'Travertine Ledger Desk', desc: 'Every private consultation begins here with a hand-bound formulation ledger dating back to 1928.' },
+        assembly: { img: 'https://lh3.googleusercontent.com/aida/ALJJyrDT_hL243d1pstxAsZgJPwMmrWcLCOWPMbo9Yr5lFhz2agOwL7Pc9EqYBEYsCmQcBRZEvLoSlz5qs2sMSuhKPh29jBwxgCaJpZJWZ6CBLJUY2eyH0xMtOaJy44hD7vLY6rqWw2LrdmtFQV90v1vUQ4GuJk_j4AhpE5deU7elf2QBI8RD5oFAJ37rQlBjUVVrVeXvdN7h31BGMmQJo1ij-_4gUhhdRZVZi-5RzpzQL6cAY3IweYS2q-vZJE-8w', badge: 'Room 02 · Assembly bench', title: 'Brass Precision Scale', desc: 'Extrait concentrates are weighed to 0.01g accuracy before cold maceration in celadon borosilicate.' },
+        salon: { img: 'https://lh3.googleusercontent.com/aida/ALJJyrChhAWNRz9OiQKOjcTadA6KAORUlpMgqtpCNFOVD8wkoCr0YWBd-DYXS8FljTzb7t8vxCnV49VA-L2FpOtPnj2rXblDQ-azlyl1XHx5xpzNvDQ-3pdSRD8Y10U8cJV4p-SXzazYLipaEOgPkWo9gmYsIJV1s03UPA-2MRr7QKzlP4V83wE1yoZ86_t2pG9AJA-HyC9Vmpgm5LlvoLNnfQThjDzflYknkCFhtUbBuNTQF_33Ig7yh9uR-748a9_6VQ', badge: 'Room 03 · Fitting salon', title: 'Porcelain Blotter Table', desc: 'Evaluated in silence under north light across three evaporation intervals: 15 min, 2 hours, and 12 hours.' }
+      };
+      var roomImg = document.getElementById('tour-room-img');
+      var roomBadge = document.getElementById('tour-room-badge');
+      var hsIndex = document.getElementById('hotspot-index');
+      var hsTitle = document.getElementById('hotspot-title');
+      var hsDesc = document.getElementById('hotspot-desc');
+
+      document.querySelectorAll('[data-room]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-room');
+          document.querySelectorAll('[data-room]').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('border-on-surface', active);
+            b.classList.toggle('bg-on-surface', active);
+            b.classList.toggle('text-surface', active);
+            b.classList.toggle('border-outline-variant', !active);
+            b.classList.toggle('bg-surface', !active);
+            b.classList.toggle('text-on-surface', !active);
+          });
+          if (rooms[key]) {
+            roomImg.src = rooms[key].img;
+            roomBadge.textContent = rooms[key].badge;
+            hsTitle.textContent = rooms[key].title;
+            hsDesc.textContent = rooms[key].desc;
+          }
+        });
+      });
+
+      var hotspotCopy = {
+        '1': { title: 'Travertine Ledger Desk', desc: 'Hand-bound formulation ledger dating back to 1928, recording batch numbers and raw harvest origins.' },
+        '2': { title: 'Celadon Archive Vitrine', desc: 'Light-filtering celadon glass vessels preserve volatile top notes at a constant 14°C.' },
+        '3': { title: 'Formulation Drawers', desc: 'Ninety-four raw botanicals catalogued by harvest year, region, and extraction method.' }
+      };
+      document.querySelectorAll('[data-hotspot]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-hotspot');
+          document.querySelectorAll('[data-hotspot]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-surface', active);
+            b.classList.toggle('bg-graphite', !active);
+            b.classList.toggle('text-on-graphite', !active);
+          });
+          hsIndex.textContent = 'Hotspot 0' + id + ' · Active';
+          hsTitle.textContent = hotspotCopy[id].title;
+          hsDesc.textContent = hotspotCopy[id].desc;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

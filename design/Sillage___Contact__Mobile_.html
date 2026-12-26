@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sillage — Contact (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="192eaa265d3ccdcb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8402A',
+        'on-primary': '#FFFFFF',
+        'celadon': '#CBD9CD',
+        'on-celadon': '#121E17',
+        'graphite': '#262522',
+        'graphite-elevated': '#31302B',
+        'on-graphite': '#F3EFE6',
+        'graphite-muted': '#AEABA3',
+        'surface': '#F3EFE6',
+        'surface-container-low': '#EAE5DA',
+        'surface-container': '#E2DCD0',
+        'on-surface': '#1C1B18',
+        'on-surface-variant': '#484740',
+        'outline': '#605E58',
+        'outline-variant': '#CAC6BE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Upright"', 'sans-serif'],
+        'headline': ['"Cormorant Upright"', 'sans-serif'],
+        'title': ['"Cormorant Upright"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased">
+
+  <!-- Top Navigation Bar (Mobile Shell Parity) -->
+  <header class="border-b border-outline-variant bg-surface">
+    <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../sillage-home-mobile/SillageHomeMobile.html" class="flex items-baseline gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-surface">Sillage</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Paris</span>
+      </a>
+      <div class="flex items-center gap-gutter-md">
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-xs cursor-pointer select-none">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Reduce motion</span>
+          <button type="button" role="switch" aria-checked="false" aria-label="Reduce motion" class="relative inline-flex items-center w-9 h-5 bg-surface-container border border-outline rounded-full">
+            <span class="inline-block w-3.5 h-3.5 translate-x-0.5 bg-on-surface rounded-full"></span>
+          </button>
+        </label>
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 border border-outline-variant text-on-surface rounded-xs">
+          <span class="material-symbols-outlined text-body-lg">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav-drawer" aria-label="Primary navigation" class="hidden px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+      <a href="../sillage-home-mobile/SillageHomeMobile.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant">Home</a>
+      <a href="../sillage-experience-mobile/SillageExperienceMobile.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant">Experience</a>
+      <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-primary border-b border-primary">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">05 / Private Appointments</span>
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">
+        Visit or Write to the Atelier
+      </h1>
+    </div>
+
+    <form id="m-contact-form" novalidate class="bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Inquiry Form</span>
+        <button id="m-preview-error" type="button" class="font-mono text-mono-sm uppercase text-primary underline">Error state</button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="m-name" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Full Name</label>
+        <input id="m-name" type="text" placeholder="Camille Laurent" class="w-full px-gutter-sm py-gutter-xs bg-surface border border-outline-variant rounded-xs font-body text-body-md">
+        <span id="m-err-name" class="hidden font-mono text-mono-sm text-error">Please enter your full name.</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="m-email" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Email</label>
+        <input id="m-email" type="email" placeholder="camille@domain.example" class="w-full px-gutter-sm py-gutter-xs bg-surface border border-outline-variant rounded-xs font-body text-body-md">
+        <span id="m-err-email" class="hidden font-mono text-mono-sm text-error">Enter a valid email address.</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="m-msg" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface">Message</label>
+        <textarea id="m-msg" rows="3" placeholder="Preferred dates or commission notes..." class="w-full px-gutter-sm py-gutter-xs bg-surface border border-outline-variant rounded-xs font-body text-body-md"></textarea>
+        <span id="m-err-msg" class="hidden font-mono text-mono-sm text-error">Please include a brief note.</span>
+      </div>
+
+      <button type="submit" class="w-full py-gutter-md bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-wider">
+        <span data-design-text-token="label-lg">Send Inquiry</span>
+      </button>
+    </form>
+
+    <div class="flex flex-col divide-y divide-outline-variant border-t border-b border-outline-variant">
+      <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Address</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">14 Rue des Archives, 75004 Paris</span>
+      </div>
+      <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Hours</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Tue–Sat, 10:30 – 19:00</span>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-low border border-outline-variant p-gutter-md">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary block mb-gutter-xs">Demonstration Notice</span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        Fictional perfumery showcase. Form submissions are simulated locally; no data is transmitted.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var navDrawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', function () {
+          var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          navDrawer.classList.toggle('hidden', expanded);
+        });
+      }
+      var form = document.getElementById('m-contact-form');
+      var nameIn = document.getElementById('m-name');
+      var emailIn = document.getElementById('m-email');
+      var msgIn = document.getElementById('m-msg');
+      function showErrors() {
+        var n = !nameIn.value.trim();
+        var e = !emailIn.value.includes('@');
+        var m = !msgIn.value.trim();
+        document.getElementById('m-err-name').classList.toggle('hidden', !n);
+        nameIn.classList.toggle('border-error', n);
+        document.getElementById('m-err-email').classList.toggle('hidden', !e);
+        emailIn.classList.toggle('border-error', e);
+        document.getElementById('m-err-msg').classList.toggle('hidden', !m);
+        msgIn.classList.toggle('border-error', m);
+      }
+      form.addEventListener('submit', function (ev) { ev.preventDefault(); showErrors(); });
+      document.getElementById('m-preview-error').addEventListener('click', function () {
+        nameIn.value = ''; emailIn.value = 'invalid'; msgIn.value = '';
+        showErrors();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sillage — Mobile Home &amp; 3D Hero</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="192eaa265d3ccdcb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8402A',
+        'on-primary': '#FFFFFF',
+        'celadon': '#CBD9CD',
+        'on-celadon': '#121E17',
+        'graphite': '#262522',
+        'graphite-elevated': '#31302B',
+        'on-graphite': '#F3EFE6',
+        'graphite-muted': '#AEABA3',
+        'surface': '#F3EFE6',
+        'surface-container-low': '#EAE5DA',
+        'surface-container': '#E2DCD0',
+        'on-surface': '#1C1B18',
+        'on-surface-variant': '#484740',
+        'outline': '#605E58',
+        'outline-variant': '#CAC6BE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Upright"', 'sans-serif'],
+        'headline': ['"Cormorant Upright"', 'sans-serif'],
+        'title': ['"Cormorant Upright"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    html[data-reduce-motion="true"] *,
+    html[data-reduce-motion="true"] *::before,
+    html[data-reduce-motion="true"] *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Top Navigation Bar (Mobile) -->
+  <header class="border-b border-outline-variant bg-surface">
+    <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="#top" class="flex items-baseline gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-surface">Sillage</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Paris</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: toggle-label -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-xs cursor-pointer select-none">
+          <span id="reduce-motion-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Reduce motion</span>
+          <button id="reduce-motion-btn" type="button" role="switch" aria-checked="false" aria-label="Reduce motion" class="relative inline-flex items-center w-9 h-5 bg-surface-container border border-outline rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span id="reduce-motion-thumb" class="inline-block w-3.5 h-3.5 translate-x-0.5 bg-on-surface rounded-full transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 border border-outline-variant text-on-surface rounded-xs">
+          <span class="material-symbols-outlined text-body-lg">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Nav -->
+    <nav id="mobile-nav-drawer" aria-label="Primary navigation" class="hidden px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+      <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-primary border-b border-primary">Home</a>
+      <a href="#experiences" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant">Experience</a>
+      <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 01 / HERO & 3D WORKBENCH -->
+    <section class="px-gutter-md pt-gutter-lg pb-gutter-xl border-b border-outline-variant flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">01 / Atelier &amp; Object</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline tabular-nums">Batch 2026</span>
+      </div>
+
+      <!-- COMPONENT: typography-display -->
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+        Architecture of Scent, Cast in Celadon Glass
+      </h1>
+
+      <!-- 3D Workbench Stage (Mobile) -->
+      <div class="flex flex-col bg-graphite text-on-graphite border border-outline-variant rounded-xs overflow-hidden">
+        <div class="px-gutter-md py-gutter-xs border-b border-graphite-elevated flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-celadon">3D Workbench</span>
+          <span id="stage-hud-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-graphite-muted tabular-nums">WEBGL 2.0</span>
+        </div>
+
+        <div class="relative min-h-64 bg-graphite flex items-center justify-center">
+          <!-- State 1: 3D Scene -->
+          <div id="state-3d" class="w-full relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXJpdNT3fWwPVYLJNY6PQ3hIgN0Iqsi-Klp4T141s8f3l9Uh1bCgJMVPr_fyVCqWS6VGENe8UT_PbYDhzirJFi2vCDz-sLBx7mI0Kh2NE-VPOd7OKYqc5RC-XXZOOwzv-ocnj1Q7Ty24hcg0HU9BYtCsjVnxNlOk6HElNMvGiKOGRFYK-E34JNbJfzNQC3thDNVzj3rTrTHqYrMdt5s8Cm1wQjKw6GEorPXWZzarYJ-IsubMFecV6eVg3z3VIcEw" alt="Pale celadon green glass Sillage apothecary flacon on a warm graphite workbench" class="w-full h-64 object-cover" data-stitch-original-src="24f55d3a211f9d5b===../../images/hero_flacon_graphite.jpg">
+            <div class="absolute bottom-gutter-sm left-gutter-sm bg-graphite px-gutter-sm py-gutter-xs border border-graphite-elevated">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-celadon">Drag to orbit · 100 ml</span>
+            </div>
+          </div>
+
+          <!-- State 2: Loading Progress + Silhouette -->
+          <div id="state-loading" class="hidden w-full h-64 flex flex-col items-center justify-center gap-gutter-md p-gutter-lg bg-graphite">
+            <svg width="56" height="96" viewBox="0 0 72 128" fill="none" aria-hidden="true" class="text-celadon">
+              <rect x="24" y="6" width="24" height="22" stroke="currentColor" stroke-width="1.5"></rect>
+              <rect x="29" y="28" width="14" height="10" stroke="currentColor" stroke-width="1.5"></rect>
+              <path d="M14 44 C14 40 20 38 36 38 C52 38 58 40 58 44 L60 116 C60 119 57 122 54 122 L18 122 C15 122 12 119 12 116 Z" stroke="currentColor" stroke-width="1.5"></path>
+            </svg>
+            <div class="w-48 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-graphite">Loading 3D</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celadon tabular-nums">74%</span>
+              </div>
+              <div class="w-full h-1 bg-graphite-elevated overflow-hidden">
+                <div class="h-full w-3/4 bg-primary"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- State 3: No-WebGL Fallback -->
+          <div id="state-fallback" class="hidden w-full h-64 relative bg-graphite">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXJpdNT3fWwPVYLJNY6PQ3hIgN0Iqsi-Klp4T141s8f3l9Uh1bCgJMVPr_fyVCqWS6VGENe8UT_PbYDhzirJFi2vCDz-sLBx7mI0Kh2NE-VPOd7OKYqc5RC-XXZOOwzv-ocnj1Q7Ty24hcg0HU9BYtCsjVnxNlOk6HElNMvGiKOGRFYK-E34JNbJfzNQC3thDNVzj3rTrTHqYrMdt5s8Cm1wQjKw6GEorPXWZzarYJ-IsubMFecV6eVg3z3VIcEw" alt="Static archival photograph of the Sillage celadon flacon" class="w-full h-64 object-cover" data-stitch-original-src="24f55d3a211f9d5b===../../images/hero_flacon_graphite.jpg">
+            <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm bg-graphite border border-outline px-gutter-sm py-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-graphite">WebGL unavailable · Static plate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage State Switcher -->
+        <div class="px-gutter-sm py-gutter-xs border-t border-graphite-elevated flex items-center justify-between gap-gutter-xs" role="tablist" aria-label="3D stage preview states">
+          <button type="button" role="tab" aria-selected="true" data-stage-btn="3d" class="flex-1 py-gutter-xs font-mono text-mono-sm uppercase bg-celadon text-on-celadon rounded-xs">3D Scene</button>
+          <button type="button" role="tab" aria-selected="false" data-stage-btn="loading" class="flex-1 py-gutter-xs font-mono text-mono-sm uppercase bg-graphite-elevated text-on-graphite rounded-xs">Loading</button>
+          <button type="button" role="tab" aria-selected="false" data-stage-btn="fallback" class="flex-1 py-gutter-xs font-mono text-mono-sm uppercase bg-graphite-elevated text-on-graphite rounded-xs">No-WebGL</button>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        A bespoke 3D perfumery workbench. Shape your numbered apothecary flacon or step inside our Rue des Archives laboratory.
+      </p>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-wider">
+          <span data-design-text-token="label-lg">Design your bottle</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-transparent text-on-surface border border-on-surface rounded-xs font-label text-label-lg uppercase tracking-wider">
+          <span data-design-text-token="label-lg">Visit the atelier</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 02 / HOUSE HISTORY -->
+    <section class="px-gutter-md py-gutter-xl border-b border-outline-variant flex flex-col gap-gutter-md">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">02 / House History</span>
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">
+        Formulated by Weight, Never by Trend
+      </h2>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAulRnOyWF_KmFrvjAFvtq2k-f-MrRnFprWM8ogzwuU6kCQN1_mW0J1qjXnxVhV7xCEN5znpHwZmXcv6r4zpHzY_81_Z5gDTAsYA29SUozrrdSE62SPBD2zLhm-WkDxx3cBHLaOhdtGRcONepxw3yTLeQoZmbGbRIefS-rEjoePGThz74tZGy2fjnI_sBvhBEZoPr6Pge51WleFeP_WV7ZEkJScmVMCPo-V2XFdhOiq71RAvhGTW8DXTW801zgYKP8" alt="Raw iris root, bergamot peel, frankincense resin, and cedarwood shavings on warm paper" class="w-full h-48 object-cover border border-outline-variant" data-stitch-original-src="a8ac2d78c0e03c1b===../../images/botanical_ingredients.jpg">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+        Founded in 1928 on Rue des Archives, Sillage weighs each extrait on brass balances and macerates in pale celadon borosilicate glass for sixty days.
+      </p>
+      <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">94</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Botanicals</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">30%</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Extrait</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">1928</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Paris</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / OLFACTORY PYRAMID -->
+    <section class="px-gutter-md py-gutter-xl border-b border-outline-variant bg-surface-container-low flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">03 / Olfactory Pyramid</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+          Three Signature Formulations
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-xs" role="tablist" aria-label="Select fragrance formulation">
+        <button type="button" role="tab" aria-selected="true" data-scent-tab="cedre" class="py-gutter-xs px-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">
+          01 Cèdre
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-scent-tab="sauge" class="py-gutter-xs px-gutter-xs border border-outline-variant bg-transparent text-on-surface font-mono text-mono-sm uppercase">
+          02 Sauge
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-scent-tab="iris" class="py-gutter-xs px-gutter-xs border border-outline-variant bg-transparent text-on-surface font-mono text-mono-sm uppercase">
+          03 Iris
+        </button>
+      </div>
+
+      <div id="scent-panel-cedre" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary tabular-nums">Eau de Parfum · 22% · Batch 26-A</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No. 01 — Cèdre Blanc</h3>
+        </div>
+        <div class="flex flex-col divide-y divide-outline-variant border-t border-b border-outline-variant">
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">01 · Top Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Calabrian Bergamot, Crushed Angelica Seed, Green Mandarin</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">02 · Heart Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Florentine Iris Pallida, White Cedarwood, Clary Sage</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">03 · Base Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Somali Frankincense, Haitian Vetiver, Grey Ambergris</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="scent-panel-sauge" class="hidden flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary tabular-nums">Extrait de Parfum · 30% · Batch 26-B</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No. 02 — Terre de Sauge</h3>
+        </div>
+        <div class="flex flex-col divide-y divide-outline-variant border-t border-b border-outline-variant">
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">01 · Top Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Bitter Petitgrain, Pink Peppercorn, Cardamom Pod</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">02 · Heart Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Wild Dalmatian Sage, Violet Leaf, Roasted Cypress</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">03 · Base Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Oakmoss Absolute, Labdanum Resin, Smoked Birch</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="scent-panel-iris" class="hidden flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary tabular-nums">Eau de Parfum · 20% · Batch 26-C</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No. 03 — Iris Pâle</h3>
+        </div>
+        <div class="flex flex-col divide-y divide-outline-variant border-t border-b border-outline-variant">
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">01 · Top Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">White Grapefruit Zest, Coriander Seed, Neroli</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">02 · Heart Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Orris Butter 15%, Sambac Jasmine, Heliotrope</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">03 · Base Notes</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sandalwood Mysore, Ambrette Seed, Benzoin Siam</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / TWO EXPERIENCES -->
+    <section id="experiences" class="px-gutter-md py-gutter-xl border-b border-outline-variant flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">04 / Interactive Experiences</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Two Ways to Enter Sillage</h2>
+      </div>
+
+      <article class="bg-graphite text-on-graphite border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-celadon">Experience I · 3D Configurator</span>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-graphite">The 3D Bottle Configurator</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-graphite-muted text-pretty">
+          Select celadon or smoked glass, test ebony or brass stoppers, and typeset your numbered archival label.
+        </p>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase tracking-wider">
+          <span data-design-text-token="label-lg">Design your bottle</span>
+        </button>
+      </article>
+
+      <article class="bg-surface-container-low border border-outline-variant flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDT_hL243d1pstxAsZgJPwMmrWcLCOWPMbo9Yr5lFhz2agOwL7Pc9EqYBEYsCmQcBRZEvLoSlz5qs2sMSuhKPh29jBwxgCaJpZJWZ6CBLJUY2eyH0xMtOaJy44hD7vLY6rqWw2LrdmtFQV90v1vUQ4GuJk_j4AhpE5deU7elf2QBI8RD5oFAJ37rQlBjUVVrVeXvdN7h31BGMmQJo1ij-_4gUhhdRZVZi-5RzpzQL6cAY3IweYS2q-vZJE-8w" alt="Sillage Parisian apothecary atelier with glass tincture bottles" class="w-full h-44 object-cover border-b border-outline-variant" data-stitch-original-src="884b9dc1997f5615===../../images/atelier_workbench.jpg">
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Experience II · Spatial Tour</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Visit the Atelier</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Walk our Rue des Archives compounding room and inspect maceration vessels.
+          </p>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-transparent text-on-surface border border-on-surface rounded-xs font-label text-label-lg uppercase tracking-wider">
+            <span data-design-text-token="label-lg">Visit the atelier</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-surface">Sillage</span>
+      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">14 Rue des Archives, 75004 Paris</span>
+    </div>
+    <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Google AI Studio Ready</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">WCAG AA</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var navDrawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', function () {
+          var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          navDrawer.classList.toggle('hidden', expanded);
+        });
+      }
+
+      var reduceBtn = document.getElementById('reduce-motion-btn');
+      var reduceThumb = document.getElementById('reduce-motion-thumb');
+      var reduceLabel = document.getElementById('reduce-motion-label');
+      if (reduceBtn) {
+        reduceBtn.addEventListener('click', function () {
+          var isChecked = reduceBtn.getAttribute('aria-checked') === 'true';
+          var next = !isChecked;
+          reduceBtn.setAttribute('aria-checked', String(next));
+          document.documentElement.dataset.reduceMotion = String(next);
+          if (next) {
+            reduceBtn.classList.remove('bg-surface-container', 'border-outline');
+            reduceBtn.classList.add('bg-primary', 'border-primary');
+            reduceThumb.classList.remove('translate-x-0.5', 'bg-on-surface');
+            reduceThumb.classList.add('translate-x-4', 'bg-on-primary');
+            reduceLabel.classList.remove('text-on-surface-variant');
+            reduceLabel.classList.add('text-primary');
+          } else {
+            reduceBtn.classList.add('bg-surface-container', 'border-outline');
+            reduceBtn.classList.remove('bg-primary', 'border-primary');
+            reduceThumb.classList.add('translate-x-0.5', 'bg-on-surface');
+            reduceThumb.classList.remove('translate-x-4', 'bg-on-primary');
+            reduceLabel.classList.add('text-on-surface-variant');
+            reduceLabel.classList.remove('text-primary');
+          }
+        });
+      }
+
+      var stageButtons = document.querySelectorAll('[data-stage-btn]');
+      var panels = {
+        '3d': document.getElementById('state-3d'),
+        'loading': document.getElementById('state-loading'),
+        'fallback': document.getElementById('state-fallback')
+      };
+      var hud = document.getElementById('stage-hud-readout');
+      var hudText = { '3d': 'WEBGL 2.0', 'loading': 'LOADING 74%', 'fallback': 'STATIC' };
+
+      stageButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-stage-btn');
+          stageButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            if (active) {
+              b.classList.remove('bg-graphite-elevated', 'text-on-graphite');
+              b.classList.add('bg-celadon', 'text-on-celadon');
+            } else {
+              b.classList.add('bg-graphite-elevated', 'text-on-graphite');
+              b.classList.remove('bg-celadon', 'text-on-celadon');
+            }
+          });
+          Object.keys(panels).forEach(function (k) {
+            if (panels[k]) panels[k].classList.toggle('hidden', k !== key);
+          });
+          if (hud && hudText[key]) hud.textContent = hudText[key];
+        });
+      });
+
+      var scentTabs = document.querySelectorAll('[data-scent-tab]');
+      var scentPanels = {
+        'cedre': document.getElementById('scent-panel-cedre'),
+        'sauge': document.getElementById('scent-panel-sauge'),
+        'iris': document.getElementById('scent-panel-iris')
+      };
+
+      scentTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-scent-tab');
+          scentTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            if (active) {
+              t.classList.remove('border-outline-variant', 'bg-transparent', 'text-on-surface');
+              t.classList.add('border-on-surface', 'bg-on-surface', 'text-surface');
+            } else {
+              t.classList.add('border-outline-variant', 'bg-transparent', 'text-on-surface');
+              t.classList.remove('border-on-surface', 'bg-on-surface', 'text-surface');
+            }
+          });
+          Object.keys(scentPanels).forEach(function (k) {
+            if (scentPanels[k]) scentPanels[k].classList.toggle('hidden', k !== key);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

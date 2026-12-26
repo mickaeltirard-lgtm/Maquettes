@@ -1,0 +1,491 @@
+/* ============================================================================
+   SILLAGE COMBINATORIAL DEMO ENGINE — ISOLATED MODULE
+   Notice: Zero selectors target state 0 (Original). State 0/0/0 preserves
+   the Google Stitch baseline untouched.
+   ============================================================================ */
+
+/* Global placeholder contrast inheritance when any color theme 1..10 is active */
+html[data-color]:not([data-color="0"]) ::placeholder {
+  color: var(--color-outline);
+  opacity: 1;
+}
+
+html[data-color]:not([data-color="0"]) :where(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Always preserve 3D Canvas and media legibility across all combinator states */
+html[data-layout]:not([data-layout="0"]) canvas {
+  display: block;
+  min-height: 240px;
+}
+
+html[data-layout]:not([data-layout="0"]) figure img {
+  object-fit: cover;
+}
+
+/* ============================================================================
+   COLORS (1 to 10) — Verified >= 4.5:1 WCAG AA contrast across all pairs
+   ============================================================================ */
+
+html[data-color="1"] {
+  --color-primary: #111111;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #E2E2E2;
+  --color-on-celadon: #0D0D0D;
+  --color-graphite: #141414;
+  --color-graphite-elevated: #262626;
+  --color-on-graphite: #FFFFFF;
+  --color-graphite-muted: #BDBDBD;
+  --color-surface: #FFFFFF;
+  --color-surface-container-low: #F2F2F2;
+  --color-surface-container: #E4E4E4;
+  --color-on-surface: #0D0D0D;
+  --color-on-surface-variant: #404040;
+  --color-outline: #595959;
+  --color-outline-variant: #C4C4C4;
+  --color-error: #B00020;
+  --color-on-error: #FFFFFF;
+}
+
+html[data-color="2"] {
+  --color-primary: #9B0056;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #DCFF2E;
+  --color-on-celadon: #101700;
+  --color-graphite: #161C0E;
+  --color-graphite-elevated: #252E18;
+  --color-on-graphite: #F6F9E8;
+  --color-graphite-muted: #BAC7A4;
+  --color-surface: #F6F9E8;
+  --color-surface-container-low: #EAF0D0;
+  --color-surface-container: #DDE6BA;
+  --color-on-surface: #121908;
+  --color-on-surface-variant: #36421F;
+  --color-outline: #4F5D34;
+  --color-outline-variant: #BFC99B;
+  --color-error: #B00020;
+  --color-on-error: #FFFFFF;
+}
+
+html[data-color="3"] {
+  --color-primary: #00C7AA;
+  --color-on-primary: #031A16;
+  --color-celadon: #6DF7DF;
+  --color-on-celadon: #051E19;
+  --color-graphite: #182238;
+  --color-graphite-elevated: #243252;
+  --color-on-graphite: #F2F6FF;
+  --color-graphite-muted: #B4C4E4;
+  --color-surface: #0B101B;
+  --color-surface-container-low: #131B2E;
+  --color-surface-container: #1B263F;
+  --color-on-surface: #EDF3FF;
+  --color-on-surface-variant: #BDCBE6;
+  --color-outline: #8EA4CC;
+  --color-outline-variant: #2E3D5E;
+  --color-error: #FF7A85;
+  --color-on-error: #1F0407;
+}
+
+html[data-color="4"] {
+  --color-primary: #9C3016;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #C6D8C4;
+  --color-on-celadon: #112015;
+  --color-graphite: #1E2A22;
+  --color-graphite-elevated: #2C3C31;
+  --color-on-graphite: #F7F3EE;
+  --color-graphite-muted: #B4C4B8;
+  --color-surface: #FAF1EA;
+  --color-surface-container-low: #F1E2D7;
+  --color-surface-container: #E5D0C0;
+  --color-on-surface: #2A140C;
+  --color-on-surface-variant: #543429;
+  --color-outline: #69493D;
+  --color-outline-variant: #D3BCAE;
+  --color-error: #B31B1B;
+  --color-on-error: #FFFFFF;
+}
+
+html[data-color="5"] {
+  --color-primary: #1735A3;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #CAD8FF;
+  --color-on-celadon: #0B1433;
+  --color-graphite: #0D1947;
+  --color-graphite-elevated: #192A66;
+  --color-on-graphite: #F5F7FF;
+  --color-graphite-muted: #B3C2EB;
+  --color-surface: #F3F6FD;
+  --color-surface-container-low: #E6ECFA;
+  --color-surface-container: #D6E0F5;
+  --color-on-surface: #0B1433;
+  --color-on-surface-variant: #334066;
+  --color-outline: #4D5A80;
+  --color-outline-variant: #BCC7E6;
+  --color-error: #B81428;
+  --color-on-error: #FFFFFF;
+}
+
+html[data-color="6"] {
+  --color-primary: #9C3D00;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #F5CE56;
+  --color-on-celadon: #261700;
+  --color-graphite: #2E1D11;
+  --color-graphite-elevated: #422B1A;
+  --color-on-graphite: #FCF4DF;
+  --color-graphite-muted: #CBB69A;
+  --color-surface: #FCF4DF;
+  --color-surface-container-low: #F3E5C2;
+  --color-surface-container: #E8D4A2;
+  --color-on-surface: #2B1B08;
+  --color-on-surface-variant: #593D1C;
+  --color-outline: #6B4E2B;
+  --color-outline-variant: #D6C091;
+  --color-error: #B31B1B;
+  --color-on-error: #FFFFFF;
+}
+
+html[data-color="7"] {
+  --color-primary: #DF7A3A;
+  --color-on-primary: #1C0B02;
+  --color-celadon: #9BC7B0;
+  --color-on-celadon: #0B1C14;
+  --color-graphite: #09120F;
+  --color-graphite-elevated: #13231D;
+  --color-on-graphite: #EEF5F1;
+  --color-graphite-muted: #A9C2B6;
+  --color-surface: #0E1B16;
+  --color-surface-container-low: #162922;
+  --color-surface-container: #20382E;
+  --color-on-surface: #EAF2EE;
+  --color-on-surface-variant: #BED1C7;
+  --color-outline: #94B0A1;
+  --color-outline-variant: #2F4F42;
+  --color-error: #FF7E75;
+  --color-on-error: #240402;
+}
+
+html[data-color="8"] {
+  --color-primary: #6E3D19;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #D5CCB6;
+  --color-on-celadon: #1E1B15;
+  --color-graphite: #26221B;
+  --color-graphite-elevated: #383228;
+  --color-on-graphite: #F3EDE0;
+  --color-graphite-muted: #BEB4A2;
+  --color-surface: #EFE8D8;
+  --color-surface-container-low: #E5DCC6;
+  --color-surface-container: #D9CEB4;
+  --color-on-surface: #1F1C16;
+  --color-on-surface-variant: #4A4336;
+  --color-outline: #61594A;
+  --color-outline-variant: #C7BCA3;
+  --color-error: #A81C1C;
+  --color-on-error: #FFFFFF;
+}
+
+html[data-color="9"] {
+  --color-primary: #7D1D48;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #E8CCD8;
+  --color-on-celadon: #26101B;
+  --color-graphite: #24151D;
+  --color-graphite-elevated: #36212C;
+  --color-on-graphite: #FCF7F8;
+  --color-graphite-muted: #C7B0BC;
+  --color-surface: #FCF7F8;
+  --color-surface-container-low: #F3EBEF;
+  --color-surface-container: #E6DBE2;
+  --color-on-surface: #24131B;
+  --color-on-surface-variant: #523745;
+  --color-outline: #694B5A;
+  --color-outline-variant: #D5C2CC;
+  --color-error: #B31B32;
+  --color-on-error: #FFFFFF;
+}
+
+html[data-color="10"] {
+  --color-primary: #224B68;
+  --color-on-primary: #FFFFFF;
+  --color-celadon: #C0D2DE;
+  --color-on-celadon: #101B24;
+  --color-graphite: #172027;
+  --color-graphite-elevated: #25323C;
+  --color-on-graphite: #EFF4F7;
+  --color-graphite-muted: #B1C0CB;
+  --color-surface: #E8EDF0;
+  --color-surface-container-low: #DCE3E8;
+  --color-surface-container: #CED7DF;
+  --color-on-surface: #12191F;
+  --color-on-surface-variant: #3A4650;
+  --color-outline: #52606B;
+  --color-outline-variant: #B4C0CA;
+  --color-error: #B31B1B;
+  --color-on-error: #FFFFFF;
+}
+
+/* ============================================================================
+   LAYOUTS (1 to 10) — Structural dispositions preserving 3D canvas & media
+   ============================================================================ */
+
+/* 1 · Casier Bento: compartmented bento grid with rounded tiles & tight panels */
+html[data-layout="1"] main {
+  padding-top: 16px;
+}
+html[data-layout="1"] main > section {
+  margin-top: 16px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 12px;
+  background-color: var(--color-surface-container-low);
+}
+html[data-layout="1"] article,
+html[data-layout="1"] aside {
+  border-radius: 12px;
+}
+
+/* 2 · Presse Grand Format: wide broadsheet columns & heavy editorial rules */
+html[data-layout="2"] main,
+html[data-layout="2"] header > div,
+html[data-layout="2"] footer {
+  max-width: 90rem;
+}
+html[data-layout="2"] main > section {
+  border-bottom: 2px solid var(--color-on-surface);
+}
+html[data-layout="2"] h1,
+html[data-layout="2"] h2 {
+  letter-spacing: -0.025em;
+}
+@media (min-width: 1024px) {
+  html[data-layout="2"] [data-gsap-hero] > .grid > div:first-child {
+    border-right: 1px solid var(--color-outline-variant);
+    padding-right: 2rem;
+  }
+}
+
+/* 3 · Rail Fixe / Flux: sticky editorial left rail + scrollable showcase feed */
+@media (min-width: 1024px) {
+  html[data-layout="3"] [data-gsap-hero] > .grid > div:first-child,
+  html[data-layout="3"] main > .grid > section:first-child {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+  html[data-layout="3"] main > .grid > aside:last-child {
+    max-height: none;
+  }
+}
+
+/* 4 · Matrice Constructiviste: stark zero-radius blocks & bold diagonal offsets */
+html[data-layout="4"] main *,
+html[data-layout="4"] header *,
+html[data-layout="4"] footer * {
+  border-radius: 0px !important;
+}
+html[data-layout="4"] main > section,
+html[data-layout="4"] article,
+html[data-layout="4"] aside {
+  border-color: var(--color-on-surface);
+  border-width: 2px;
+}
+html[data-layout="4"] [data-gsap-morph="rule"] {
+  height: 4px;
+  width: 6rem;
+}
+
+/* 5 · Escalier Decale: staggered rhythmic stepped blocks on desktop */
+@media (min-width: 1024px) {
+  html[data-layout="5"] [data-gsap-hero] > .grid > aside {
+    margin-top: 2.5rem;
+  }
+  html[data-layout="5"] #experiences .grid > article:nth-child(2) {
+    margin-top: 3rem;
+  }
+  html[data-layout="5"] main > section:nth-of-type(even) {
+    padding-left: 4rem;
+  }
+}
+
+/* 6 · Colonne Monolithique: centered compact editorial single-column stack */
+html[data-layout="6"] main,
+html[data-layout="6"] main > section,
+html[data-layout="6"] header > div,
+html[data-layout="6"] footer {
+  max-width: 56rem !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+html[data-layout="6"] main .lg\:grid-cols-12 {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html[data-layout="6"] main .lg\:col-span-5,
+html[data-layout="6"] main .lg\:col-span-6,
+html[data-layout="6"] main .lg\:col-span-7,
+html[data-layout="6"] main .lg\:col-span-8,
+html[data-layout="6"] main .lg\:col-span-4 {
+  grid-column: span 1 / span 1 !important;
+  grid-column-start: auto !important;
+}
+
+/* 7 · Rail Horizontal: horizontal scroll-snap showcase rows on cards/directories */
+html[data-layout="7"] #experiences > .grid,
+html[data-layout="7"] #atelier-guide .grid.lg\:grid-cols-12,
+html[data-layout="7"] section[aria-labelledby="tour-static-directory-heading"] > .grid {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+}
+html[data-layout="7"] #experiences > .grid > article,
+html[data-layout="7"] #atelier-guide .grid.lg\:grid-cols-12 > div,
+html[data-layout="7"] section[aria-labelledby="tour-static-directory-heading"] > .grid > article {
+  flex: 0 0 min(86vw, 460px);
+  scroll-snap-align: start;
+}
+
+/* 8 · Fiches Superposees: stacked index-card elevation with offset shadow plates */
+html[data-layout="8"] main article,
+html[data-layout="8"] main aside:not([aria-label="Connectivity and application version status"]),
+html[data-layout="8"] #atelier-guide section {
+  box-shadow: 6px 6px 0 var(--color-outline-variant);
+  border: 1px solid var(--color-on-surface);
+}
+html[data-layout="8"] main section {
+  margin-bottom: 1.25rem;
+}
+
+/* 9 · Cadre Brut: double-ruled architectural frame around viewport & stages */
+html[data-layout="9"] body {
+  padding: 6px;
+  background-color: var(--color-surface);
+}
+html[data-layout="9"] main {
+  border: 3px solid var(--color-on-surface);
+}
+html[data-layout="9"] figure,
+html[data-layout="9"] article {
+  border: 2px solid var(--color-on-surface);
+}
+
+/* 10 · Pleine Largeur / Ilots: edge-to-edge fluid canvas with floating island cards */
+html[data-layout="10"] main,
+html[data-layout="10"] main > section,
+html[data-layout="10"] header > div,
+html[data-layout="10"] footer {
+  max-width: none !important;
+}
+html[data-layout="10"] main {
+  padding-left: clamp(0.75rem, 2.5vw, 3rem);
+  padding-right: clamp(0.75rem, 2.5vw, 3rem);
+}
+html[data-layout="10"] main > section,
+html[data-layout="10"] article,
+html[data-layout="10"] aside {
+  border-radius: 16px;
+}
+html[data-layout="10"] main > section {
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-outline-variant);
+}
+
+/* ============================================================================
+   MOTIONS (1 to 10) — Strictly gated behind reduced-motion safety checks
+   ============================================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion="true"])[data-motion]:not([data-motion="0"]) main :is(article, aside, button, a) {
+    will-change: transform, border-color;
+  }
+
+  /* 1 · Fouet Cinetique */
+  html:not([data-reduce-motion="true"])[data-motion="1"] main :is(a, button, article) {
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+  }
+  html:not([data-reduce-motion="true"])[data-motion="1"] main :is(a:hover, button:hover) {
+    transform: translateY(-3px) scale(1.015);
+  }
+
+  /* 2 · Rebonds Elastiques */
+  html:not([data-reduce-motion="true"])[data-motion="2"] main :is(a, button, article) {
+    transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 220ms ease;
+  }
+  html:not([data-reduce-motion="true"])[data-motion="2"] main :is(a:hover, button:hover) {
+    transform: translateY(-4px) scale(1.03);
+  }
+  html:not([data-reduce-motion="true"])[data-motion="2"] main article:hover {
+    transform: translateY(-3px);
+  }
+
+  /* 3 · Glissiere Magnetique */
+  html:not([data-reduce-motion="true"])[data-motion="3"] main :is(a, button, article) {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+  }
+  html:not([data-reduce-motion="true"])[data-motion="3"] main :is(a:hover, button:hover) {
+    transform: translateX(4px);
+  }
+
+  /* 4 · Declic Mecanique */
+  html:not([data-reduce-motion="true"])[data-motion="4"] main :is(a, button, article) {
+    transition: transform 95ms steps(5, end), background-color 95ms steps(4, end);
+  }
+  html:not([data-reduce-motion="true"])[data-motion="4"] main :is(a:hover, button:hover) {
+    transform: translate(-2px, -2px);
+  }
+
+  /* 5 · Derive Gravitationnelle */
+  html:not([data-reduce-motion="true"])[data-motion="5"] main :is(a, button, article) {
+    transition: transform 680ms cubic-bezier(0.19, 1, 0.22, 1), opacity 680ms ease;
+  }
+  html:not([data-reduce-motion="true"])[data-motion="5"] main :is(a:hover, button:hover, article:hover) {
+    transform: translateY(-5px);
+  }
+
+  /* 6 · Decoupe Scalpel */
+  html:not([data-reduce-motion="true"])[data-motion="6"] main :is(a, button, article) {
+    transition: transform 150ms cubic-bezier(0.85, 0, 0.15, 1), border-color 150ms linear;
+  }
+  html:not([data-reduce-motion="true"])[data-motion="6"] main :is(a:hover, button:hover) {
+    transform: scale(1.02);
+  }
+
+  /* 7 · Pulsation Stroboscopique (gentle slow architectural pulse > 2s cycle) */
+  @keyframes sillage-soft-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50% { box-shadow: 0 0 0 3px var(--color-primary); }
+  }
+  html:not([data-reduce-motion="true"])[data-motion="7"] main article {
+    animation: sillage-soft-pulse 2.4s ease-in-out infinite;
+  }
+
+  /* 8 · Pliage Origami */
+  html:not([data-reduce-motion="true"])[data-motion="8"] main article {
+    transition: transform 340ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  html:not([data-reduce-motion="true"])[data-motion="8"] main article:hover {
+    transform: perspective(900px) rotateX(2deg) translateY(-2px);
+  }
+
+  /* 9 · Onde Liquide */
+  html:not([data-reduce-motion="true"])[data-motion="9"] main :is(a, button, article) {
+    transition: transform 520ms cubic-bezier(0.45, 0.05, 0.55, 0.95), border-radius 520ms ease;
+  }
+  html:not([data-reduce-motion="true"])[data-motion="9"] main :is(a:hover, button:hover) {
+    transform: translateY(-3px) scale(1.02, 0.98);
+  }
+
+  /* 10 · Verrouillage Laser */
+  html:not([data-reduce-motion="true"])[data-motion="10"] main :is(a, button, article) {
+    transition: transform 140ms ease-out, outline-offset 140ms ease-out;
+  }
+  html:not([data-reduce-motion="true"])[data-motion="10"] main :is(a:hover, button:hover) {
+    outline: 1px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}

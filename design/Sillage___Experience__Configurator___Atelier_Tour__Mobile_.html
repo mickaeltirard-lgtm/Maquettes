@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sillage — Experience: Configurator &amp; Atelier Tour (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="192eaa265d3ccdcb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8402A',
+        'on-primary': '#FFFFFF',
+        'celadon': '#CBD9CD',
+        'on-celadon': '#121E17',
+        'graphite': '#262522',
+        'graphite-elevated': '#31302B',
+        'on-graphite': '#F3EFE6',
+        'graphite-muted': '#AEABA3',
+        'surface': '#F3EFE6',
+        'surface-container-low': '#EAE5DA',
+        'surface-container': '#E2DCD0',
+        'on-surface': '#1C1B18',
+        'on-surface-variant': '#484740',
+        'outline': '#605E58',
+        'outline-variant': '#CAC6BE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Upright"', 'sans-serif'],
+        'headline': ['"Cormorant Upright"', 'sans-serif'],
+        'title': ['"Cormorant Upright"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    html[data-reduce-motion="true"] *,
+    html[data-reduce-motion="true"] *::before,
+    html[data-reduce-motion="true"] *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased">
+
+  <!-- Top Navigation Bar (Mobile Shell Parity) -->
+  <header class="border-b border-outline-variant bg-surface">
+    <div class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../sillage-home-mobile/SillageHomeMobile.html" class="flex items-baseline gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-surface">Sillage</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">Paris</span>
+      </a>
+      <div class="flex items-center gap-gutter-md">
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-xs cursor-pointer select-none">
+          <span id="reduce-motion-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">Reduce motion</span>
+          <button id="reduce-motion-btn" type="button" role="switch" aria-checked="false" aria-label="Reduce motion" class="relative inline-flex items-center w-9 h-5 bg-surface-container border border-outline rounded-full">
+            <span id="reduce-motion-thumb" class="inline-block w-3.5 h-3.5 translate-x-0.5 bg-on-surface rounded-full"></span>
+          </button>
+        </label>
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 border border-outline-variant text-on-surface rounded-xs">
+          <span class="material-symbols-outlined text-body-lg">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav-drawer" aria-label="Primary navigation" class="hidden px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+      <a href="../sillage-home-mobile/SillageHomeMobile.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant">Home</a>
+      <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-primary border-b border-primary">Experience</a>
+      <a href="../sillage-contact-mobile/SillageContactMobile.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top" class="flex flex-col">
+    <!-- Mode Tabs -->
+    <div class="px-gutter-md py-gutter-md border-b border-outline-variant flex flex-col gap-gutter-sm">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">01 / Interactive Studio</span>
+      <div class="grid grid-cols-2 gap-gutter-xs" role="tablist" aria-label="Experience mode">
+        <button type="button" role="tab" aria-selected="true" data-exp-tab="configurator" class="py-gutter-sm border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">
+          01 Configurator
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-exp-tab="tour" class="py-gutter-sm border border-outline-variant bg-transparent text-on-surface font-mono text-mono-sm uppercase">
+          02 Atelier Tour
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL 1: MOBILE CONFIGURATOR + BOTTOM DRAWER -->
+    <section id="panel-configurator" class="flex flex-col">
+      <!-- Graphite Stage -->
+      <div class="bg-graphite text-on-graphite border-b border-outline-variant">
+        <div class="px-gutter-md py-gutter-xs border-b border-graphite-elevated flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-celadon">3D Flacon</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-cfg-state="ready" class="px-gutter-xs py-gutter-xs font-mono text-mono-sm uppercase bg-celadon text-on-celadon rounded-xs">Ready</button>
+            <button type="button" data-cfg-state="empty" class="px-gutter-xs py-gutter-xs font-mono text-mono-sm uppercase bg-graphite-elevated text-on-graphite rounded-xs">Empty</button>
+            <button type="button" data-cfg-state="loading" class="px-gutter-xs py-gutter-xs font-mono text-mono-sm uppercase bg-graphite-elevated text-on-graphite rounded-xs">Loading</button>
+          </div>
+        </div>
+        <div id="cfg-stage-ready" class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXJpdNT3fWwPVYLJNY6PQ3hIgN0Iqsi-Klp4T141s8f3l9Uh1bCgJMVPr_fyVCqWS6VGENe8UT_PbYDhzirJFi2vCDz-sLBx7mI0Kh2NE-VPOd7OKYqc5RC-XXZOOwzv-ocnj1Q7Ty24hcg0HU9BYtCsjVnxNlOk6HElNMvGiKOGRFYK-E34JNbJfzNQC3thDNVzj3rTrTHqYrMdt5s8Cm1wQjKw6GEorPXWZzarYJ-IsubMFecV6eVg3z3VIcEw" alt="Configured Sillage flacon" class="w-full h-56 object-cover" data-stitch-original-src="24f55d3a211f9d5b===../../images/hero_flacon_graphite.jpg">
+          <div class="px-gutter-md py-gutter-xs bg-graphite border-t border-graphite-elevated flex items-center justify-between">
+            <span id="live-engraving-preview" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-graphite uppercase">RUE DES ARCHIVES</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celadon tabular-nums">100 ml</span>
+          </div>
+        </div>
+        <div id="cfg-stage-empty" class="hidden h-56 flex flex-col items-center justify-center gap-gutter-sm p-gutter-md text-center">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-graphite">Empty Configuration</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-graphite-muted">Select options in the bottom drawer</span>
+        </div>
+        <div id="cfg-stage-loading" class="hidden h-56 flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg">
+          <div class="w-48 flex flex-col gap-gutter-xs">
+            <div class="flex justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-graphite">Loading</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-celadon tabular-nums">68%</span>
+            </div>
+            <div class="w-full h-1 bg-graphite-elevated"><div class="h-full w-2/3 bg-primary"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Drawer Panel -->
+      <div class="bg-surface-container-low border-t-2 border-on-surface px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Configuration Drawer</span>
+          <span id="cfg-price" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">€ 245</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">01 · Glass</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" class="py-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">Celadon</button>
+            <button type="button" class="py-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Flint</button>
+            <button type="button" class="py-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Smoked</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">02 · Stopper</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" class="py-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">Ebony</button>
+            <button type="button" class="py-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Brass</button>
+            <button type="button" class="py-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Glass</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">03 · Juice Tint</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" class="py-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">Verbena</button>
+            <button type="button" class="py-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Amber</button>
+            <button type="button" class="py-gutter-xs border border-outline-variant bg-surface text-on-surface font-mono text-mono-sm uppercase">Clear</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between">
+            <label for="m-engraving" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-outline">04 · Engraving (Max 18)</label>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">16 / 18</span>
+          </div>
+          <input id="m-engraving" type="text" maxlength="18" value="RUE DES ARCHIVES" class="w-full px-gutter-sm py-gutter-xs bg-surface border border-outline-variant rounded-xs font-mono text-mono-md uppercase">
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-sm">
+          <button type="button" class="py-gutter-sm bg-primary text-on-primary rounded-xs font-label text-label-lg uppercase">Save</button>
+          <button type="button" class="py-gutter-sm border border-on-surface text-on-surface rounded-xs font-label text-label-lg uppercase">Reset</button>
+          <button type="button" class="py-gutter-sm border border-outline-variant text-on-surface rounded-xs font-label text-label-lg uppercase">Export</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: MOBILE ATELIER TOUR + BOTTOM INFO DRAWER -->
+    <section id="panel-tour" class="hidden flex flex-col">
+      <div class="relative bg-graphite">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZPkbQQgUndS3BZCwN70hdw_8x-R8FkEyhPBU2CCwoyJQG7c0ACllPaIzv8nWVY-8YwnuNbzlmjAnp_gStpIx351NIZvCH4sDey8DZikRPQMqr1VApDxbhjcha-ie-VyjlWQcQ84qI9KS84CGOGRousv2a8emNdaQcAVfKwLu7bjhwL-xrjb5f5JD5G6SITtNzydZ3xO-9bGYzXKJEoNN0E00WVGRkONSm_hQL7opi1fvXmh7RqbLFKiNF" alt="Sillage atelier reception" class="w-full h-64 object-cover" data-stitch-original-src="58a7977f4660e57e===../../images/atelier_reception.jpg">
+        <button type="button" style="top: 36%; left: 28%;" aria-label="Hotspot 01" class="absolute w-8 h-8 rounded-full bg-primary text-on-primary border-2 border-surface font-mono text-mono-sm flex items-center justify-center">01</button>
+        <button type="button" style="top: 52%; left: 60%;" aria-label="Hotspot 02" class="absolute w-8 h-8 rounded-full bg-graphite text-on-graphite border border-celadon font-mono text-mono-sm flex items-center justify-center">02</button>
+        <button type="button" style="top: 66%; left: 78%;" aria-label="Hotspot 03" class="absolute w-8 h-8 rounded-full bg-graphite text-on-graphite border border-celadon font-mono text-mono-sm flex items-center justify-center">03</button>
+      </div>
+
+      <!-- 3-Room Rail -->
+      <div class="grid grid-cols-3 gap-gutter-xs p-gutter-sm border-b border-outline-variant bg-surface">
+        <button type="button" class="py-gutter-xs px-gutter-xs border border-on-surface bg-on-surface text-surface font-mono text-mono-sm uppercase">Reception</button>
+        <button type="button" class="py-gutter-xs px-gutter-xs border border-outline-variant text-on-surface font-mono text-mono-sm uppercase">Bench</button>
+        <button type="button" class="py-gutter-xs px-gutter-xs border border-outline-variant text-on-surface font-mono text-mono-sm uppercase">Salon</button>
+      </div>
+
+      <!-- Bottom Info Drawer -->
+      <div class="bg-surface-container-low border-t-2 border-on-surface px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Hotspot 01 · Active</span>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Travertine Ledger Desk</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Every private consultation begins here with a hand-bound formulation ledger dating back to 1928.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var navDrawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener('click', function () {
+          var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          navDrawer.classList.toggle('hidden', expanded);
+        });
+      }
+      var expTabs = document.querySelectorAll('[data-exp-tab]');
+      var panelCfg = document.getElementById('panel-configurator');
+      var panelTour = document.getElementById('panel-tour');
+      expTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-exp-tab');
+          expTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-on-surface', active);
+            t.classList.toggle('bg-on-surface', active);
+            t.classList.toggle('text-surface', active);
+            t.classList.toggle('border-outline-variant', !active);
+            t.classList.toggle('bg-transparent', !active);
+            t.classList.toggle('text-on-surface', !active);
+          });
+          panelCfg.classList.toggle('hidden', key !== 'configurator');
+          panelTour.classList.toggle('hidden', key !== 'tour');
+        });
+      });
+      var cfgBtns = document.querySelectorAll('[data-cfg-state]');
+      var stages = {
+        ready: document.getElementById('cfg-stage-ready'),
+        empty: document.getElementById('cfg-stage-empty'),
+        loading: document.getElementById('cfg-stage-loading')
+      };
+      cfgBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-cfg-state');
+          cfgBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-celadon', active);
+            b.classList.toggle('text-on-celadon', active);
+            b.classList.toggle('bg-graphite-elevated', !active);
+            b.classList.toggle('text-on-graphite', !active);
+          });
+          Object.keys(stages).forEach(function (k) {
+            if (stages[k]) stages[k].classList.toggle('hidden', k !== key);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
