@@ -184,39 +184,65 @@ const TourSceneContent: React.FC<TourSceneContentProps> = React.memo(
       };
     }, [sharedResources]);
 
-    // Generate & swap clamped panorama texture whenever room changes, disposing previous texture
+    // Load photorealistic atelier panorama textures (with procedural fallback on error)
     useEffect(() => {
+      let cancelled = false;
       const maxAnisotropy = gl.capabilities.getMaxAnisotropy();
-      const nextTex = createClampedRoomPanoramaTexture(
-        room.id,
-        clampedSize,
-        maxAnisotropy
+
+      const applyTexture = (tex: THREE.Texture) => {
+        if (cancelled) {
+          tex.dispose();
+          return;
+        }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.anisotropy = Math.min(8, maxAnisotropy);
+        tex.repeat.x = -1;
+        tex.offset.x = 1;
+        tex.needsUpdate = true;
+
+        const prevTex = activeTexRef.current;
+        activeTexRef.current = tex as THREE.CanvasTexture;
+
+        if (panoMatRef.current) {
+          panoMatRef.current.map = tex;
+          panoMatRef.current.needsUpdate = true;
+        }
+        if (prevTex) {
+          prevTex.dispose();
+        }
+
+        targetYawRef.current = 0;
+        targetPitchRef.current = -2;
+        if (reduceMotionRef.current || isSoftwareGl) {
+          curYawRef.current = 0;
+          curPitchRef.current = -2;
+        }
+
+        onReadyRef.current?.();
+        invalidate();
+      };
+
+      const loader = new THREE.TextureLoader();
+      loader.load(
+        `/panoramas/${room.id}.jpg`,
+        (loadedTex) => applyTexture(loadedTex),
+        undefined,
+        () => {
+          const fallbackTex = createClampedRoomPanoramaTexture(
+            room.id,
+            clampedSize,
+            maxAnisotropy
+          );
+          applyTexture(fallbackTex);
+        }
       );
-      nextTex.repeat.x = -1;
-      nextTex.offset.x = 1;
 
-      const prevTex = activeTexRef.current;
-      activeTexRef.current = nextTex;
-
-      if (panoMatRef.current) {
-        panoMatRef.current.map = nextTex;
-        panoMatRef.current.needsUpdate = true;
-      }
-
-      if (prevTex) {
-        prevTex.dispose();
-      }
-
-      // Face initial hotspot smoothly when changing rooms
-      targetYawRef.current = 0;
-      targetPitchRef.current = -2;
-      if (reduceMotionRef.current || isSoftwareGl) {
-        curYawRef.current = 0;
-        curPitchRef.current = -2;
-      }
-
-      onReadyRef.current?.();
-      invalidate();
+      return () => {
+        cancelled = true;
+      };
     }, [room.id, clampedSize, gl, isSoftwareGl, invalidate]);
 
     const projectHotspotsNow = () => {
